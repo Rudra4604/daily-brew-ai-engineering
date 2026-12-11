@@ -40,6 +40,7 @@ Compared to [baseline.py](part-b-brew-buddy/baseline.py) (which injects all 17 K
 * **Zero-token Python pre-check (`precheck`):** Intercepts sensitive medical queries (pregnancy, heart conditions, medication) and clearly off-topic queries (e.g., IPL, sports, movies, weather) locally in Python, returning `(answer, 0, 0)` with zero LLM calls.
 * **Top-2 IDF-weighted KB retrieval (`retrieve_kb`):** Scores `kb/*.txt` files using inverse-document-frequency weighting, phrase boosts, and an English + Hinglish synonym map (`ghar`, `paani`, `kitne`, `chahiye`, `milegi`, `fridge`, `order`, `delivery`, `broken`, `return`, etc.), sending only the top 2 most relevant entries.
 * **Concise prompt & output cap:** Uses a compact system prompt and sets `max_output_tokens=120` on `gemini-3.5-flash-lite`.
+* **API resilience & rate-limit handling:** Both [baseline.py](part-b-brew-buddy/baseline.py) and [optimized.py](part-b-brew-buddy/optimized.py) wrap `generate_content` in exponential backoff retries (`2s` → `4s` → `8s` → `16s`) on `503` / `429` errors, with automatic fallback to `gemini-2.5-flash-lite` if retries are exhausted during high-demand spikes.
 
 ---
 

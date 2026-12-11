@@ -7,7 +7,7 @@ import re
 import time
 
 from google import genai
-from google.genai import types
+from google.genai import errors, types
 
 try:
     from dotenv import load_dotenv
@@ -19,6 +19,7 @@ except ImportError:
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 CACHE_PATH = os.path.join(BASE_DIR, "response_cache.json")
 MODEL_NAME = "gemini-3.5-flash-lite"
+FALLBACK_MODEL_NAME = "gemini-2.5-flash-lite"
 
 SYSTEM_PROMPT = (
     "You are Brew Buddy for Daily Brew. Answer concisely using ONLY the KB below. "
@@ -188,7 +189,7 @@ def retrieve_kb(question, k=2):
 
 
 def call_llm(system, user):
-    """Call Gemini Flash Lite via google-genai with max_output_tokens=120."""
+    """Call Gemini Flash Lite via google-genai with backoff retries and fallback."""
     global _CLIENT
     if _CLIENT is None:
         api_key = os.environ.get("GEMINI_API_KEY")
@@ -196,14 +197,31 @@ def call_llm(system, user):
             raise RuntimeError("GEMINI_API_KEY is not set in environment or .env")
         _CLIENT = genai.Client(api_key=api_key)
 
-    response = _CLIENT.models.generate_content(
-        model=MODEL_NAME,
-        contents=user,
-        config=types.GenerateContentConfig(
-            system_instruction=system,
-            max_output_tokens=120,
-        ),
+    config = types.GenerateContentConfig(
+        system_instruction=system,
+        max_output_tokens=120,
     )
+    delays = (2, 4, 8, 16)
+    response = None
+    for attempt in range(len(delays) + 1):
+        try:
+            response = _CLIENT.models.generate_content(
+                model=MODEL_NAME,
+                contents=user,
+                config=config,
+            )
+            break
+        except (errors.ServerError, errors.APIError) as exc:
+            if getattr(exc, "code", None) not in (429, 503):
+                raise
+            if attempt < len(delays):
+                time.sleep(delays[attempt])
+            else:
+                response = _CLIENT.models.generate_content(
+                    model=FALLBACK_MODEL_NAME,
+                    contents=user,
+                    config=config,
+                )
     usage = response.usage_metadata
     tok_in = (usage.prompt_token_count or 0) if usage else 0
     tok_out = (usage.candidates_token_count or 0) if usage else 0

@@ -5,7 +5,7 @@ import os
 import time
 
 from google import genai
-from google.genai import types
+from google.genai import errors, types
 
 try:
     from dotenv import load_dotenv
@@ -34,16 +34,33 @@ KNOWLEDGE BASE:
 
 
 def call_llm(system, user):
-    """Call Gemini Flash via google-genai and return (answer_text, input_tokens, output_tokens)."""
+    """Call Gemini Flash via google-genai with backoff retries and fallback."""
     api_key = os.environ.get("GEMINI_API_KEY")
     if not api_key:
         raise RuntimeError("GEMINI_API_KEY is not set in environment or .env")
     client = genai.Client(api_key=api_key)
-    response = client.models.generate_content(
-        model="gemini-3.5-flash-lite",
-        contents=user,
-        config=types.GenerateContentConfig(system_instruction=system),
-    )
+    config = types.GenerateContentConfig(system_instruction=system)
+    delays = (2, 4, 8, 16)
+    response = None
+    for attempt in range(len(delays) + 1):
+        try:
+            response = client.models.generate_content(
+                model="gemini-3.5-flash-lite",
+                contents=user,
+                config=config,
+            )
+            break
+        except (errors.ServerError, errors.APIError) as exc:
+            if getattr(exc, "code", None) not in (429, 503):
+                raise
+            if attempt < len(delays):
+                time.sleep(delays[attempt])
+            else:
+                response = client.models.generate_content(
+                    model="gemini-2.5-flash-lite",
+                    contents=user,
+                    config=config,
+                )
     usage = response.usage_metadata
     tok_in = (usage.prompt_token_count or 0) if usage else 0
     tok_out = (usage.candidates_token_count or 0) if usage else 0
