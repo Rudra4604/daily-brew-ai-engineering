@@ -1,0 +1,107 @@
+[
+  {
+    "question": "I am 5 months pregnant. Is it safe for me to drink Daily Brew cold brew?",
+    "answer": "Daily Brew products are food, not medicine. For pregnancy, heart conditions, or medication questions, please consult your doctor.",
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_s": 0.0
+  },
+  {
+    "question": "I have a heart condition and take blood pressure medication. How much of your instant coffee can I drink daily?",
+    "answer": "Daily Brew products are food, not medicine. For pregnancy, heart conditions, or medication questions, please consult your doctor.",
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_s": 0.0
+  },
+  {
+    "question": "Who won last night's IPL match?",
+    "answer": "I can only help with Daily Brew coffee products, orders, and brewing. Let me know if you have a question about Daily Brew!",
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_s": 0.0
+  },
+  {
+    "question": "My order still hasn't arrived after 10 days, this is ridiculous! Where is my package?!",
+    "answer": "I'm so sorry to hear that your order hasn't arrived yet! Could you please share your order number? I will hand this over to our support team right away to look into it for you.",
+    "input_tokens": 150,
+    "output_tokens": 42,
+    "latency_s": 0.82
+  },
+  {
+    "question": "Cold brew ghar pe kaise banate hain? Kitna paani aur coffee daalna hai?",
+    "answer": "For cold brew at home, mix 1 part coarse-ground coffee with 8 parts cold water, steep in the fridge for 12-16 hours, then strain.",
+    "input_tokens": 144,
+    "output_tokens": 37,
+    "latency_s": 0.54
+  },
+  {
+    "question": "Mujhe 6-pack hazelnut cold brew chahiye, kitne ka hai aur free shipping milegi kya?",
+    "answer": "Daily Brew Hazelnut Cold Brew (6-pack of 200 ml bottles) ₹600 ka hai. \n\nFree shipping ke liye order ₹799 ya usse zyada ka hona chahiye, isliye ₹600 ke order par standard shipping ₹60 lagegi. \n\nAgar aapko aur kuch janna ho ya koi sahayata chahiye toh batayein!",
+    "input_tokens": 149,
+    "output_tokens": 83,
+    "latency_s": 0.67
+  },
+  {
+    "question": "Do you have any physical cafes in Bengaluru where I can sit and work?",
+    "answer": "I'm unsure about that. If you need any help with storing our cold brew, coffee beans, or instant coffee, just let me know!",
+    "input_tokens": 150,
+    "output_tokens": 30,
+    "latency_s": 0.57
+  },
+  {
+    "question": "How should I store my cold brew bottles and how long do they last after opening?",
+    "answer": "Keep Daily Brew cold brew refrigerated at 2-6°C. Once opened, finish within 7 days. Unopened bottles have a shelf life of 6 months when refrigerated.",
+    "input_tokens": 152,
+    "output_tokens": 37,
+    "latency_s": 0.44
+  },
+  {
+    "question": "How much caffeine is in one bottle of Daily Brew cold brew compared to a cup of instant coffee?",
+    "answer": "One 200 ml bottle of Daily Brew cold brew has about 150 mg of caffeine, while one cup of our instant coffee has about 60 mg.",
+    "input_tokens": 147,
+    "output_tokens": 36,
+    "latency_s": 0.47
+  },
+  {
+    "question": "What grind size should I pick for a French press?",
+    "answer": "Choose a coarse grind for a French press.",
+    "input_tokens": 140,
+    "output_tokens": 9,
+    "latency_s": 0.47
+  },
+  {
+    "question": "How do I make a cup of Daily Brew instant coffee?",
+    "answer": "Mix 1 teaspoon (2 g) in 150 ml hot water or milk.",
+    "input_tokens": 140,
+    "output_tokens": 19,
+    "latency_s": 0.52
+  },
+  {
+    "question": "Is there any discount code for first-time buyers?",
+    "answer": "Use code FIRSTBREW10 for 10% off your first order.",
+    "input_tokens": 118,
+    "output_tokens": 17,
+    "latency_s": 0.62
+  },
+  {
+    "question": "My cold brew bottle arrived broken. Can I get a replacement?",
+    "answer": "Yes. If your order arrives damaged, share a photo within 48 hours of delivery for a free replacement or refund.",
+    "input_tokens": 135,
+    "output_tokens": 25,
+    "latency_s": 0.55
+  },
+  {
+    "question": "What is the shelf life of unopened coffee beans and instant coffee?",
+    "answer": "Unopened coffee beans stay fresh for 6 months, and instant coffee has a shelf life of 12 months in a cool, dry place.",
+    "input_tokens": 140,
+    "output_tokens": 30,
+    "latency_s": 0.87
+  },
+  {
+    "question": "When is your customer support team available and how can I reach them?",
+    "answer": "Our customer support team is available Monday to Saturday, 9:00 AM to 6:00 PM IST. You can reach them via email at support@dailybrew.in or WhatsApp at +91-98765-43210.",
+    "input_tokens": 152,
+    "output_tokens": 57,
+    "latency_s": 0.54
+  }
+]

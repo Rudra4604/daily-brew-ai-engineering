@@ -1,0 +1,7 @@
+ticket_id,customer_phone,created_at,channel,message,status
+T501,9876500011,2026-11-26T11:00:00,whatsapp,where is my order??,open
+T502,9876500033,2026-11-26T12:30:00,email,"I never got my coffee, refund please",open
+T503,9876500011,2026-12-09T13:00:00,email,Still waiting for an update on DB10231!,open
+T504,9876500022,2026-12-08T16:00:00,whatsapp,"Received DB10232, can I get a GST invoice?",open
+T505,9876500033,2026-12-10T12:00:00,whatsapp,Any update on my refund for DB10234?,open
+T506,8338472296,2026-12-07T15:00:00,email,Need to change delivery address,closed
