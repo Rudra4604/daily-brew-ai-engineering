@@ -39,7 +39,10 @@ def call_llm(system, user):
     if not api_key:
         raise RuntimeError("GEMINI_API_KEY is not set in environment or .env")
     client = genai.Client(api_key=api_key)
-    config = types.GenerateContentConfig(system_instruction=system)
+    config = types.GenerateContentConfig(
+        system_instruction=system,
+        automatic_function_calling=types.AutomaticFunctionCallingConfig(disable=True),
+    )
     delays = (2, 4, 8, 16)
     response = None
     for attempt in range(len(delays) + 1):

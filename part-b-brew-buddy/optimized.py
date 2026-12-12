@@ -200,6 +200,7 @@ def call_llm(system, user):
     config = types.GenerateContentConfig(
         system_instruction=system,
         max_output_tokens=120,
+        automatic_function_calling=types.AutomaticFunctionCallingConfig(disable=True),
     )
     delays = (2, 4, 8, 16)
     response = None
